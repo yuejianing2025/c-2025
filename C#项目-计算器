@@ -1,0 +1,56 @@
+using System;
+
+class Calculator
+{
+    static void Main()
+    {
+        while (true)
+        {
+            Console.WriteLine("请输入第一个数字：");
+            double num1 = Convert.ToDouble(Console.ReadLine());
+
+            Console.WriteLine("请输入运算符 (+, -, *, /)：");
+            string op = Console.ReadLine();
+
+            Console.WriteLine("请输入第二个数字：");
+            double num2 = Convert.ToDouble(Console.ReadLine());
+
+            double result = 0;
+            bool valid = true;
+
+            switch (op)
+            {
+                case "+":
+                    result = num1 + num2;
+                    break;
+                case "-":
+                    result = num1 - num2;
+                    break;
+                case "*":
+                    result = num1 * num2;
+                    break;
+                case "/":
+                    if (num2 != 0)
+                        result = num1 / num2;
+                    else
+                    {
+                        Console.WriteLine("除数不能为0！");
+                        valid = false;
+                    }
+                    break;
+                default:
+                    Console.WriteLine("无效的运算符！");
+                    valid = false;
+                    break;
+            }
+
+            if (valid)
+                Console.WriteLine($"结果：{result}");
+
+            Console.WriteLine("是否继续？(y/n)");
+            string cont = Console.ReadLine();
+            if (cont.ToLower() != "y")
+                break;
+        }
+    }
+}
